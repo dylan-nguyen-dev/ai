@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lớp AI gia đình · Thẻ thực hành</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#cddcea;--card:#f5efe4;--ink:#26304a;--mute:#5f6678;--pink:#f3c1d6;--mint:#b6dfcc;--lav:#c9bfe6;--sky:#b9d8ef;--sun:#ffd98e;--coral:#f08a6c;--deep:#44608f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);font-family:'Nunito','Segoe UI',sans-serif;color:var(--ink);padding:18px 14px 60px;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:'Baloo 2','Segoe UI',sans-serif;font-weight:800}
+header{padding:18px 6px 20px}
+.tag{display:inline-block;background:var(--sun);font-weight:700;font-size:14px;padding:4px 12px;border-radius:14px}
+header h1{font-size:44px;line-height:1;margin:12px 0 8px}
+header h1 em{font-style:normal;color:var(--coral)}
+header p{font-size:18px;color:var(--mute);font-weight:600}
+.how{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.how span{background:#fff;border-radius:12px;padding:6px 10px;font-size:14px;font-weight:700}
+.tabs{display:flex;gap:8px;margin:0 0 14px;position:sticky;top:8px;z-index:5}
+.tabs button{flex:1;border:0;border-radius:18px;padding:12px 8px;font:800 16px 'Baloo 2','Segoe UI',sans-serif;background:#e7e1d6;color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--deep);color:#fff}
+.group{display:none}.group.on{display:block}
+.warn{font-size:14px;color:var(--mute);font-weight:700;margin:0 6px 12px}
+.card{background:var(--card);border-radius:24px;margin-bottom:14px;overflow:hidden}
+.card>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.card>summary::-webkit-details-marker{display:none}
+.card .ic{font-size:32px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.card h2{font-size:22px;line-height:1.1}
+.card small{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.card .arrow{margin-left:auto;font-size:20px;transition:transform .2s}
+.card[open] .arrow{transform:rotate(90deg)}
+.steps{padding:0 14px 14px}
+.step{background:#fff;border-radius:18px;padding:14px 16px;margin-top:10px;position:relative}
+.step .lbl{font:800 14px 'Baloo 2','Segoe UI',sans-serif;color:var(--coral);letter-spacing:.5px}
+.step p{font-size:16.5px;line-height:1.55;margin:6px 0 12px}
+.copy{border:2px solid var(--deep);border-radius:14px;padding:10px 14px;font:800 15px "Nunito",sans-serif;background:#fff;color:var(--deep);cursor:pointer;width:100%}
+.copy:active{transform:scale(.98)}
+.copy.ok{background:#2f9e6b;border-color:#2f9e6b;color:#fff}
+footer{text-align:center;font-size:13px;color:var(--mute);margin-top:22px}
+</style></head><body><div class="wrap">
+<header>
+  <span class="tag">✋ Lớp AI gia đình</span>
+  <h1>Thẻ <em>thực hành</em></h1>
+  <p>Chọn 1 thẻ → chép từng bước → dán vào Claude.</p>
+</header>
+<div class="tabs"><button class="on" data-g="free">📱 Miễn phí</button><button data-g="code">💻 Claude Pro</button></div>
+<div class="group on" id="free"><p class="warn">Gửi cả 3 bước trong cùng một cuộc trò chuyện.</p></div>
+<div class="group" id="code"><p class="warn">Dùng app Claude trên máy tính. AI tự điều khiển chuột, đừng chạm vào.</p></div>
+<footer>Lớp AI gia đình · Tết 2027</footer>
+</div>
+<script>
+/* === DỮ LIỆU: 6 thẻ, mỗi thẻ 3 bước (bắt đầu · đang làm · kết thúc). Sửa câu lệnh ở đây. === */
+const CARDS=[
+{g:'free',ic:'🧧',c:'var(--pink)',t:'Sổ lì xì Tết',d:'Làm app → nhập thử → tổng kết Tết',s:[
+'Làm cho mình một app nhỏ để ghi tiền lì xì Tết. Có ô nhập: người cho, người nhận, số tiền, ghi chú, và nút "Thêm". Mỗi lần thêm thì hiện vào bảng bên dưới và tự cộng tổng. Giao diện đỏ vàng, chữ to, dễ bấm trên điện thoại.',
+'Nhập giúp mình 10 lượt lì xì khác nhau như sáng mùng 1 thật: ông bà cho cháu, cô chú cho nhau, ba mẹ cho con, bạn bè cho nhau. Số tiền mỗi lượt khác nhau, mỗi dòng có ghi chú ngắn.',
+'Làm trang tổng kết Tết: tổng tiền nhận, ai lì xì nhiều nhất, biểu đồ theo từng người, và gợi ý chia tiền: bao nhiêu để dành, bao nhiêu tiêu. Có nút tải toàn bộ về file Excel.']},
+{g:'free',ic:'🛒',c:'var(--mint)',t:'Đi chợ Tết',d:'Làm danh sách → nhập món → so ngân sách',s:[
+'Làm cho mình một app danh sách đi chợ: mỗi món có tên, số lượng, giá ước tính, nơi mua (chợ hay siêu thị), và ô đánh dấu "đã mua". Tự cộng tổng tiền dự kiến và tổng tiền đã mua.',
+'Nhập giúp mình 15 món cần mua cho mâm cỗ Tết miền Bắc cho 10 người, giá theo chợ ở Việt Nam. Đánh dấu sẵn 5 món coi như đã mua rồi.',
+'Tổng kết chuyến đi chợ: tổng tiền so với ngân sách 3 triệu, 3 món tốn tiền nhất, gợi ý món nào có thể thay để tiết kiệm. Có nút tải danh sách về file Excel.']},
+{g:'free',ic:'🏪',c:'var(--sky)',t:'Sổ bán hàng của tiệm',d:'Làm sổ → nhập 1 tuần → báo cáo cuối tuần',s:[
+'Làm cho mình một app ghi đơn bán hàng cho tiệm đồ gia dụng: ngày, tên món, số lượng, giá, tên khách. Mỗi đơn hiện vào bảng, tự tính tiền từng đơn và tổng doanh thu trong ngày.',
+'Nhập giúp mình 20 đơn hàng giả trong 1 tuần: nồi, chảo, ấm siêu tốc, dao kéo, hộp đựng đồ ăn… giá như tiệm ở Sài Gòn, có khách quen mua nhiều lần.',
+'Làm báo cáo cuối tuần cho chủ tiệm: doanh thu từng ngày, món bán chạy nhất, khách mua nhiều nhất, 2 biểu đồ dễ hiểu và 3 gợi ý tuần sau nên nhập thêm hàng gì. Có nút tải về file Excel.']},
+{g:'code',ic:'🎨',c:'var(--sun)',t:'Thiệp Tết vẽ tay',d:'Mở Paint → thêm tên cả nhà → lưu ảnh',s:[
+'Mở Paint trên máy tính, vẽ cho mình một tấm thiệp Tết: nền đỏ, vài cành hoa mai vàng, chữ to "Chúc Mừng Năm Mới 2027".',
+'Thêm vào thiệp tên mọi người trong nhà mình: (gõ tên từng người vào đây). Vẽ thêm vài bao lì xì ở góc.',
+'Lưu thiệp thành file ảnh trên Desktop, đặt tên "thiep-tet-2027", rồi mở file đó lên cho mình xem.']},
+{g:'code',ic:'✈️',c:'var(--lav)',t:'Săn vé về quê',d:'Tìm vé → ghi 5 chuyến → chọn chuyến hợp nhất',s:[
+'Mở trình duyệt, tìm vé máy bay Sài Gòn đi Hà Nội cho 2 người, ngày 25 tháng 1 năm 2027. Chỉ tìm và xem giá, KHÔNG đặt vé, KHÔNG nhập thông tin thanh toán.',
+'Chọn 5 chuyến rẻ nhất, ghi vào một file Excel mới: hãng bay, giờ cất cánh, giờ đến, giá, hành lý được mang.',
+'Tô xanh chuyến hợp lý nhất (giá rẻ, giờ bay đẹp), viết 3 dòng lý do bên dưới bảng, lưu file trên Desktop tên "so-sanh-ve-tet".']},
+{g:'code',ic:'📊',c:'var(--pink)',t:'Chi tiêu tháng của nhà',d:'Mở Excel → điền 20 khoản → nhận xét',s:[
+'Mở Excel trên máy tính, tạo bảng chi tiêu tháng 1 với các cột: ngày, khoản chi, loại (ăn uống, điện nước, đi lại, học hành, khác), số tiền.',
+'Điền 20 khoản chi giả giống một gia đình thật ở Sài Gòn: đi chợ, tiền điện, tiền nước, xăng xe, học phí, cà phê, quà Tết.',
+'Thêm bảng tổng tiền theo từng loại, một biểu đồ tròn, và 3 nhận xét chỗ nào nên tiết kiệm. Lưu file trên Desktop tên "chi-tieu-thang-1".']}
+];
+const LBL=['Bước 1 · Bắt đầu','Bước 2 · Đang làm','Bước 3 · Kết thúc'];
+CARDS.forEach(c=>{const d=document.createElement('details');d.className='card';
+ d.innerHTML='<summary><span class="ic" style="background:'+c.c+'">'+c.ic+'</span><span><h2>'+c.t+'</h2><small>'+c.d+'</small></span><span class="arrow">▶</span></summary><div class="steps">'+c.s.map((p,i)=>'<div class="step"><div class="lbl">'+LBL[i]+'</div><p>'+p+'</p><button class="copy">📋 Sao chép bước '+(i+1)+'</button></div>').join('')+'</div>';
+ document.getElementById(c.g).appendChild(d)});
+/* === SAO CHÉP: dùng clipboard, nếu máy không cho thì chọn sẵn chữ để bấm giữ copy === */
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const t=b.previousElementSibling.textContent;
+ const done=()=>{b.textContent='✅ Đã chép, dán vào Claude';b.classList.add('ok');setTimeout(()=>{b.classList.remove('ok');b.textContent='📋 Sao chép lại'},2500)};
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Bấm giữ chữ đã chọn để sao chép'})});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.group').forEach(g=>g.classList.toggle('on',g.id===b.dataset.g))});
+</script></body></html>
